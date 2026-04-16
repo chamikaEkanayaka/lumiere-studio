@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --background: #080808;
+  --foreground: #f5f0e8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-logo-serif: var(--font-logo-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* Portfolio cards: only apply hover overlay on devices with real hover (avoids “stuck” hover on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-card:hover .portfolio-overlay {
+    background-color: rgba(212, 175, 55, 0.3);
+  }
+
+  .portfolio-card:hover .portfolio-hover-ui {
+    opacity: 1;
+  }
+
+  .portfolio-card:hover .portfolio-card-image {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes heroParticleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(0, -18px, 0);
+    opacity: 0.75;
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll var(--marquee-duration, 42s) linear infinite;
+}
+
+.marquee-strip:hover .marquee-track {
+  --marquee-duration: 68s;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    transform: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .marquee-track span:last-child {
+    display: none;
+  }
+
+  .marquee-track span:first-child {
+    white-space: normal;
+    text-align: center;
+  }
+}
